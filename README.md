@@ -1,26 +1,25 @@
 # BlackEngine-BattleNumber
 
-BlackEngine 引擎级通用伤害跳字运行时（纯 Wang，确定性模拟，无墙钟/随机源）。
-Engine-level floating combat text runtime for BlackEngine: styles, spawn, merge, deterministic motion, pop/fade animation, events, JSON config.
+Engine-level floating combat text runtime for BlackEngine (pure Wang, deterministic, no wall clock or randomness).
 
-## 功能 / Features
+## Features
 
-- 样式表：颜色/描边/字号/缩放/暴击缩放/初速/重力/时长/合并窗口/正号显示
-- 生成：`Spawn` 数值跳字、`SpawnText` 自定义文本（非空且 ≤32 字符）
-- 合并：同样式 + 同单位 + 同层 + 窗口内自动合并数值与连击；暴击可升级缩放；自定义文本永不合并
-- 动画：显式欧拉位移与重力；`ScaleAt` 弹跳曲线（0.7→1.2→1.0）；`AlphaAt` 淡入/淡出
-- 生命周期与统计：`Update(dtMs)` 过期回收，`SpawnedTotal` / `MergedTotal` / `ExpiredTotal`
-- 事件队列：`DrainEvents` 返回 `spawn:` / `merge:` / `expire:` / `clear:`
-- 配置：`LoadConfig` 严格校验，错误码 `LastError`
-- 资源：`src/resources/manifest.json`、`src/resources/default-styles.json`；夹具 `tests/resources/sample-styles.json`
-- 测试：VM + native 双模式（5 用例）
+- Styles: colour, outline, font size, scale, crit scale, rise speed, gravity, duration, merge window, show-plus
+- Spawning: `Spawn` numeric popups, `SpawnText` custom text (non-empty, at most 32 characters)
+- Merging: same style + unit + layer within window merges value and combo; crit can upgrade scale; custom text never merges
+- Animation: explicit Euler motion and gravity; `ScaleAt` pop curve (0.7 -> 1.2 -> 1.0); `AlphaAt` fade in/out
+- Lifecycle/stats: `Update(dtMs)` expiry, `SpawnedTotal`, `MergedTotal`, `ExpiredTotal`
+- Events: `DrainEvents` returns `spawn:`, `merge:`, `expire:`, `clear:` entries
+- Config: strict `LoadConfig` with `LastError`
+- Resources: `src/resources/manifest.json`, `src/resources/default-styles.json`; fixture `tests/resources/sample-styles.json`
+- Tests: VM + native (5 cases total)
 
-## 主要 API
+## API
 
 `New`, `MakeStyle`, `AddStyle`, `FindStyle`, `HasStyle`, `FormatValue`,
 `Spawn`, `SpawnText`, `Update`, `Find`, `ActiveCount`, `Progress`, `ScaleAt`, `AlphaAt`, `Clear`, `DrainEvents`, `LoadConfig`.
 
-## 验证 / Verify
+## Verify
 
 ```bash
 wang test tests/BattleNumber.test.wang
@@ -31,8 +30,8 @@ wang test tests/Fixture.test.wang
 wang test --native tests/Fixture.test.wang
 ```
 
-## 依赖 / Dependencies
+## Dependencies
 
-- `wjson` (`https://github.com/neko233-com/wang-json`, tag `v0.1.0`)。
+- `wjson` (`https://github.com/neko233-com/wang-json`, tag `v0.1.0`)
 
 License: MIT
